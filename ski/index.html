@@ -69,6 +69,13 @@ header.bar{position:sticky;top:0;z-index:50;background:rgba(242,247,251,.94);bac
 .btn{display:inline-block;text-decoration:none;font-weight:700;background:var(--coral);color:#fff;padding:15px 40px;border-radius:999px;font-size:17px;box-shadow:0 8px 20px rgba(224,107,82,.3);}
 .btn.ghost{background:transparent;color:var(--blue-deep);border:2px solid var(--sky);box-shadow:none;padding:13px 30px;font-size:15px;}
 .btn-note{font-size:13px;color:var(--ink-faint);margin-top:12px;}
+[data-early="off"] .early-on{display:none !important;}
+html:not([data-early="off"]) .early-off{display:none !important;}
+.now-open{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;background:#FFF3EE;border:2px solid var(--coral);border-radius:14px;padding:10px 20px;margin:0 0 20px;font-size:15px;font-weight:700;color:#B4472F;line-height:1.6;}
+.now-open .tag{background:var(--coral);color:#fff;border-radius:999px;padding:2px 14px;font-size:13px;letter-spacing:.08em;}
+.topic{font-size:14px;font-weight:700;color:var(--blue-deep);margin:0 0 18px;}
+.newtag{display:inline-block;background:var(--coral);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 10px;vertical-align:middle;letter-spacing:.04em;}
+.now-open .left{font-weight:500;color:var(--ink-soft);font-size:13px;}
 
 /* joys */
 .joys{background:var(--paper);}
@@ -331,8 +338,12 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
       <div class="fact">💰 <b>39,800円</b>〜（会員・ウェア持参）</div>
     </div>
     <div class="when-open">
-      <a class="btn" href="#apply">参加を申し込む</a>
-      <p class="btn-note">申込締切 12月7日(月)／11月15日までのお申し込みで早期割引 −2,000円</p>
+      <p class="now-open early-on"><span class="tag">受付中</span><span>早期割引 −2,000円は 本日 11月15日(日) まで</span></p>
+      <p class="now-open early-off"><span class="tag">受付中</span><span>お申し込みは 12月7日(月) まで</span><span class="left js-left"></span></p>
+      <p class="topic"><span class="newtag">NEW</span> きょうだい割引に「3人目 −4,000円」ができました</p>
+      <div><a class="btn" href="#apply">参加を申し込む</a></div>
+      <p class="btn-note early-on">早期割引は 11月15日(日) 23:59 まで／申込締切 12月7日(月)</p>
+      <p class="btn-note early-off">定員40名になり次第、締切前でも受付を終了します</p>
     </div>
     <div class="when-soon">
         <div class="soonbox">
@@ -476,13 +487,13 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
     <div class="h2-rule"></div>
 
     <div class="rows" style="margin-top:0;">
-      <div class="row-card disc">
+      <div class="row-card disc early-on">
         <span class="amtx">−2,000円</span>
-        <p><b>早期申込割引</b>　11月15日(日)までにお申し込みの方。<small>ほかの割引と重ねて使えます。</small></p>
+        <p><b>早期申込割引</b>　本日 11月15日(日)までにお申し込みの方。<small>ほかの割引と重ねて使えます。</small></p>
       </div>
       <div class="row-card disc">
-        <span class="amtx">−2,000円</span>
-        <p><b>兄弟姉妹割引</b>　ごきょうだいでお申し込みの場合、2人目以降のお子さま。<small>ほかの割引と重ねて使えます。</small></p>
+        <span class="amtx">−2,000円<br>−4,000円</span>
+        <p><b>兄弟姉妹割引</b> <span class="newtag">3人目を新設</span>　ごきょうだいでお申し込みの場合、2人目のお子さまは−2,000円、<b>3人目以降のお子さまは−4,000円</b>。<small>ほかの割引と重ねて使えます。3人きょうだいなら合わせて−6,000円です。</small></p>
       </div>
       <div class="row-card disc">
         <span class="amtx">−2,000円</span>
@@ -493,7 +504,8 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
         <p><b>リピーター割引</b>　educareの宿泊イベントに参加したことがある方。<small>お友達紹介割引とは、どちらかお得な1つの適用になります。</small></p>
       </div>
     </div>
-    <p class="note">早期申込・兄弟姉妹と、紹介またはリピーターを組み合わせると、最大で−4,000円（2人目以降のお子さまはさらに−2,000円）になります。</p>
+    <p class="note early-on">早期申込・兄弟姉妹と、紹介またはリピーターを組み合わせると、最大で−4,000円（2人目のお子さまはさらに−2,000円、3人目以降はさらに−4,000円）になります。</p>
+    <p class="note early-off">兄弟姉妹割引は、紹介またはリピーターの割引と重ねて使えます（2人目のお子さまは合わせて−4,000円、3人目以降は合わせて−6,000円）。早期申込割引は11月15日で終了しました。</p>
   </div>
 </section>
 
@@ -509,8 +521,8 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
     <div class="calc">
       <fieldset>
         <legend>1. 割引（ご家庭であてはまるもの）</legend>
-        <div class="chips">
-          <label><input type="checkbox" id="s_early" checked><span>早期申込（11/15まで）</span></label>
+        <div class="chips early-on">
+          <label><input type="checkbox" id="s_early" checked><span>早期申込（本日 11/15まで）</span></label>
         </div>
         <div class="chips" style="margin-top:8px;">
           <label><input type="radio" name="s_fr" value="0" checked><span>紹介・リピーターなし</span></label>
@@ -533,10 +545,11 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
         <div class="calc-total"><span class="lbl" id="s_totlbl">お一人あたりの参加費</span><span class="val" id="s_total">—</span></div>
       </div>
       <p class="calc-note">
-        ※ お友達紹介とリピーターは、どちらか1つの適用です。早期申込と兄弟姉妹割引は重ねて使えます。<br>
-        ※ 早期申込・紹介・リピーターの割引は、お子さまお一人ずつに適用して計算しています。<br>
+        <span class="early-on">※ お友達紹介とリピーターは、どちらか1つの適用です。早期申込と兄弟姉妹割引は重ねて使えます。<br>
+        ※ 早期申込・紹介・リピーターの割引は、お子さまお一人ずつに適用して計算しています。<br></span><span class="early-off">※ お友達紹介とリピーターは、どちらか1つの適用です。兄弟姉妹割引は重ねて使えます。<br>
+        ※ 紹介・リピーターの割引は、お子さまお一人ずつに適用して計算しています。<br></span>
         ※ 区分（会員・元会員・一般）は、お子さまごとに選べます。ごきょうだいで区分がちがう場合もそのままお使いください。<br>
-        ※ 兄弟姉妹割引（−2,000円）は、2人目以降のお子さまに自動で入ります。<br>
+        ※ 兄弟姉妹割引は、2人目のお子さまに−2,000円、3人目以降のお子さまに−4,000円が自動で入ります。<br>
         ※ 年中のお子さまは「①雪遊びのみ」が対象です。②③は年長さん以上になります。<br>
         ※ 表示は目安です。正式な金額は、お申し込み後のご案内でお知らせします。
       </p>
@@ -613,6 +626,7 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
         <div class="row"><dt>対象</dt><dd>年中〜小学生<small>年中さんは「①雪遊びのみ」のプランをお選びください。②③は年長さん以上が対象です</small></dd></div>
         <div class="row"><dt>定員</dt><dd>40名（最少催行人数 20名）</dd></div>
         <div class="row"><dt>食事</dt><dd>3食付<small>1日目：夕食／2日目：朝食・昼食（どちらも宿のマルハン爺ガ岳ロッジでいただきます）　※1日目のお昼は各自でご持参ください</small></dd></div>
+        <div class="row"><dt>写真</dt><dd>2日間の写真をお届けします<small>スタッフが撮った写真を、後日Googleフォトの共有アルバムでお渡しします（参加費に含まれます）</small></dd></div>
         <div class="row"><dt>移動</dt><dd>名古屋発の貸切バス<small>所要時間は片道約4時間です</small></dd></div>
         <div class="row"><dt>キャンセル料</dt><dd>20日前〜8日前：20%／7日前〜2日前：30%／前日：50%／当日：100%<small>出発日の前日から起算します。取消の受付は（株）ツーリスト中部の営業時間内（平日 9:30〜18:00）にお願いします　TEL：052-409-8070</small></dd></div>
         <div class="row"><dt>申込締切</dt><dd>2026年12月7日(月)</dd></div>
@@ -678,19 +692,22 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
         <span class="tagp">はじめての雪遊び</span>
         <h3>雪でたっぷり遊ばせたい</h3>
         <p>スキーはまだ早いけれど、雪の中で思いきり遊ばせてあげたい。そんなご家庭には①のプランを。年中さんから参加できます。</p>
-        <p class="price">一般 47,800円 → 紹介＋早期で <b>43,800円</b></p>
+        <p class="price early-on">一般 47,800円 → 紹介＋早期で <b>43,800円</b></p>
+        <p class="price early-off">一般 47,800円 → お友達紹介で <b>45,800円</b></p>
       </div>
       <div class="p-card">
         <span class="tagp">スキーデビュー</span>
         <h3>この冬、滑れるようにさせたい</h3>
         <p>1日目にレッスンを受けて、2日目は雪遊び。はじめての子がいちばん選んでいるプランです。2月の少人数スキーツアーへのステップにもなります。</p>
-        <p class="price">元会員 53,600円 → リピーター＋早期で <b>50,100円</b></p>
+        <p class="price early-on">元会員 53,600円 → リピーター＋早期で <b>49,600円</b></p>
+        <p class="price early-off">元会員 53,600円 → リピーターで <b>51,600円</b></p>
       </div>
       <div class="p-card">
         <span class="tagp">運動好きな子</span>
         <h3>2日間しっかり滑りたい</h3>
         <p>体を動かすのが好きな子には③を。半日レッスンを2回受けて、集中して上達をめざします。リフト券も含まれています。</p>
-        <p class="price">会員 55,200円 → リピーター＋早期で <b>51,700円</b></p>
+        <p class="price early-on">会員 55,200円 → リピーター＋早期で <b>51,200円</b></p>
+        <p class="price early-off">会員 55,200円 → リピーターで <b>53,200円</b></p>
       </div>
     </div>
   </div>
@@ -764,7 +781,7 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
     </div>
 
     <p class="minnote">
-      ※ 11月15日(日)までのお申し込みで、早期申込割引−2,000円が適用されます。<br>
+      <span class="early-on">※ 本日 11月15日(日)までのお申し込みで、早期申込割引−2,000円が適用されます。<br></span>
       ※ 定員40名に達した時点で、締切前でも受付を終了します。
     </p>
   </div>
@@ -799,7 +816,7 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
   function renderKids(){
     box.innerHTML = kids.map(function(k, i){
       var n = 'k'+i;
-      return '<div class="kid"><h4>' + (i+1) + '人目のお子さま' + (i>0 ? '（兄弟姉妹割引 −2,000円）' : '') + '</h4>' +
+      return '<div class="kid"><h4>' + (i+1) + '人目のお子さま' + (i>0 ? '（兄弟姉妹割引 −' + (i>1 ? '4,000' : '2,000') + '円）' : '') + '</h4>' +
         '<div class="grp"><span class="t">区分</span><div class="chips">' +
           chip(n+'_tier','0',k.tier,'会員') + chip(n+'_tier','1',k.tier,'元会員') + chip(n+'_tier','2',k.tier,'一般') +
         '</div></div>' +
@@ -839,7 +856,7 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
       if (early){ sub -= 2000; rows.push(['　早期申込割引', -2000, 'minus']); }
       if (fr === '1'){ sub -= 2000; rows.push(['　お友達紹介割引', -2000, 'minus']); }
       if (fr === '2'){ sub -= 2000; rows.push(['　リピーター割引', -2000, 'minus']); }
-      if (i > 0){ sub -= 2000; rows.push(['　兄弟姉妹割引', -2000, 'minus']); }
+      if (i > 0){ var sib = i > 1 ? 4000 : 2000; sub -= sib; rows.push(['　兄弟姉妹割引' + (i > 1 ? '（3人目以降）' : ''), -sib, 'minus']); }
       total += sub;
       html += '<li class="kidline"><span>' + (i+1) + '人目（' + TIER[tier] + '）</span><span>' + yen(sub) + '</span></li>';
       html += rows.map(function(r){
@@ -863,6 +880,24 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
   });
   document.getElementById('calc').addEventListener('change', refresh);
   renderKids(); calc();
+})();
+</script>
+
+<script>
+(function(){
+  /* 早期割引は 11/15 23:59(日本時間) まで。過ぎたら表示を自動で切り替える */
+  var EARLY_END = new Date("2026-11-16T00:00:00+09:00").getTime();
+  var CLOSE = new Date("2026-12-08T00:00:00+09:00").getTime();
+  function early(){
+    var now = Date.now(), off = now >= EARLY_END;
+    document.documentElement.setAttribute('data-early', off ? 'off' : 'on');
+    var cb = document.getElementById('s_early');
+    if (off && cb && cb.checked){ cb.checked = false; cb.dispatchEvent(new Event('change', {bubbles:true})); }
+    var d = Math.ceil((CLOSE - now) / 86400000);
+    Array.prototype.forEach.call(document.querySelectorAll('.js-left'), function(el){ el.textContent = d > 1 ? '（締切まであと ' + (d-1) + '日）' : (d === 1 ? '（本日締切）' : ''); });
+    if (!off) setTimeout(early, Math.min(EARLY_END - now + 500, 3600000));
+  }
+  early();
 })();
 </script>
 
