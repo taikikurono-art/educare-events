@@ -69,6 +69,17 @@ header.bar{position:sticky;top:0;z-index:50;background:rgba(242,247,251,.94);bac
 .btn{display:inline-block;text-decoration:none;font-weight:700;background:var(--coral);color:#fff;padding:15px 40px;border-radius:999px;font-size:17px;box-shadow:0 8px 20px rgba(224,107,82,.3);}
 .btn.ghost{background:transparent;color:var(--blue-deep);border:2px solid var(--sky);box-shadow:none;padding:13px 30px;font-size:15px;}
 .btn-note{font-size:13px;color:var(--ink-faint);margin-top:12px;}
+.linebox{max-width:680px;margin:0 auto;background:#fff;border:2px solid #06C755;border-radius:18px;padding:26px 22px;text-align:center;}
+.linebox .lb-label{display:inline-block;background:#E8F8EE;color:#04913F;font-size:12px;font-weight:700;letter-spacing:.08em;border-radius:999px;padding:3px 14px;margin:0 0 10px;}
+.linebox h3{font-family:"Kaisei Decol",serif;font-size:clamp(19px,4.6vw,24px);line-height:1.5;margin:0 0 10px;}
+.linebox p{margin:0 0 16px;font-size:14.5px;color:var(--ink-soft);}
+.linebox ul{list-style:none;margin:0 auto 18px;padding:0;display:inline-block;text-align:left;font-size:14.5px;}
+.linebox li{padding-left:1.5em;position:relative;margin-bottom:4px;}
+.linebox li::before{content:"✓";position:absolute;left:0;color:#06C755;font-weight:700;}
+.btn-line{display:inline-block;text-decoration:none;font-weight:700;background:#06C755;color:#fff;padding:14px 34px;border-radius:999px;font-size:16px;box-shadow:0 8px 20px rgba(6,199,85,.28);}
+.linebox .lb-note{font-size:12.5px;color:var(--ink-faint);margin:12px 0 0;}
+section.line-sec{padding:34px 0;}
+
 [data-early="off"] .early-on{display:none !important;}
 html:not([data-early="off"]) .early-off{display:none !important;}
 .now-open{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;background:#FFF3EE;border:2px solid var(--coral);border-radius:14px;padding:10px 20px;margin:0 0 20px;font-size:15px;font-weight:700;color:#B4472F;line-height:1.6;}
@@ -558,6 +569,23 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
 </section>
 
 <!-- ======== LESSON ======== -->
+<section class="line-sec">
+  <div class="wrap">
+    <div class="linebox">
+      <p class="lb-label">educare 公式LINE</p>
+      <h3>まずは、LINEで友だちになりませんか</h3>
+      <p>「今回は予定が合わない」「まだ迷っている」という方も、<br>友だち登録だけしておくと便利です。</p>
+      <ul>
+        <li>次のイベントのお知らせが、いちばん早く届きます</li>
+        <li>気になることを、そのままトークで質問できます</li>
+        <li>親子イベントやキャンプのご案内も届きます</li>
+      </ul>
+      <div><a class="btn-line" href="https://lin.ee/QgHjbTQ" target="_blank" rel="noopener">公式LINEを友だち追加する</a></div>
+      <p class="lb-note">登録は無料です。配信がいらなくなったら、いつでもブロックできます。</p>
+    </div>
+  </div>
+</section>
+
 <section class="lesson">
   <div class="wrap">
     <p class="sec-label">SKI LESSON</p>
@@ -752,6 +780,23 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
 </section>
 
 <!-- ======== APPLY ======== -->
+<section class="line-sec">
+  <div class="wrap">
+    <div class="linebox">
+      <p class="lb-label">educare 公式LINE</p>
+      <h3>申し込む前に、LINEで聞いてみる</h3>
+      <p>「今回は予定が合わない」「まだ迷っている」という方も、<br>友だち登録だけしておくと便利です。</p>
+      <ul>
+        <li>次のイベントのお知らせが、いちばん早く届きます</li>
+        <li>気になることを、そのままトークで質問できます</li>
+        <li>親子イベントやキャンプのご案内も届きます</li>
+      </ul>
+      <div><a class="btn-line" href="https://lin.ee/QgHjbTQ" target="_blank" rel="noopener">公式LINEを友だち追加する</a></div>
+      <p class="lb-note">登録は無料です。配信がいらなくなったら、いつでもブロックできます。</p>
+    </div>
+  </div>
+</section>
+
 <section class="apply" id="apply">
   <div class="wrap">
     <p class="sec-label">ENTRY</p>
@@ -771,7 +816,7 @@ footer .meta{color:#9DB0C0;line-height:1.9;}
         <noscript><p style="margin-top:12px;"><a href="https://docs.google.com/forms/d/e/1FAIpQLSenaunL6HVdQEJ9j9zkPtcGj6WyQnZUaYr60mQ4PDQXkp3o7Q/viewform">受付開始後はこちらからお申し込みいただけます</a></p></noscript>
       </div>
       <p class="btn-note">ご質問・ご相談は公式LINEからもお気軽にどうぞ</p>
-      <p style="margin-top:14px;"><a class="btn ghost" href="https://lin.ee/QgHjbTQ" target="_blank" rel="noopener">公式LINEで相談する</a></p>
+      <p style="margin-top:14px;"><a class="btn-line" href="https://lin.ee/QgHjbTQ" target="_blank" rel="noopener">公式LINEを友だち追加して相談する</a></p>
     </div>
 
     <div class="steps">
